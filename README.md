@@ -1,0 +1,85 @@
+# Nio Engineering Toolkit
+
+A desktop toolkit for practical electrical calculations, built with Python and Qt (PySide6).
+
+**Version:** 0.1.0 · Early preview · MIT licensed source code
+
+Nio Engineering Toolkit aims to make repetitive engineering calculations quick, transparent and easy to check. It runs locally without an account, API key or internet connection after installation.
+
+## Features
+
+| Calculator | Inputs | Results |
+| --- | --- | --- |
+| Ohm's law | Any two of V, I, R, P | Voltage, current, resistance, power |
+| AC power | RMS voltage/current, power factor, phase | kW, kVA, kvar |
+| DC voltage drop | Voltage, current, one-way distance, area, material | Drop, loss, loop resistance |
+| Resistor bank | Voltage, resistance, count, series/parallel | Equivalent resistance, current, total and per-resistor power |
+| Battery runtime | Voltage, Ah, load, usable fraction, efficiency | Wh, estimated runtime and battery current |
+
+Each page includes example inputs, visible units, formula/assumption notes, input validation, and clipboard export. Decimal commas and decimal points are accepted; thousands separators are not supported.
+
+![Application preview](docs/preview.png)
+
+## Quick start (Windows)
+
+Install Python 3.12 x64 from [python.org](https://www.python.org/downloads/) and enable its PATH option, then open Command Prompt in this project folder:
+
+```bat
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -e .
+.venv\Scripts\python -m nio_toolkit
+```
+
+Alternatively, double-click `setup_windows.bat` once, then use `run_windows.bat`.
+
+On Linux/macOS:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
+.venv/bin/python -m nio_toolkit
+```
+
+Python 3.10+ is declared; Python 3.12 is the recommended baseline. Platform support is subject to the installed Qt version. Windows and macOS have not been manually verified for this preview.
+
+## Example: DC resistor bank
+
+Five ideal 0.47 Ω resistors in parallel on a 5 V supply give approximately 0.094 Ω, 53.19 A, 265.96 W total and 53.19 W per resistor. These are theoretical electrical quantities, not a recommendation to assemble or energize a load.
+
+## Run tests
+
+```bat
+.venv\Scripts\python -m unittest discover -s tests -v
+```
+
+Tests cover all six Ohm's law input pairs, AC formulas, DC conductor losses, resistor banks, battery estimates, invalid values and GUI actions. GitHub Actions runs the suite on Windows and Linux.
+
+## Project structure
+
+```text
+src/nio_toolkit/       application and pure calculation module
+tests/                 calculation and Qt interaction tests
+docs/                  preview, calculations and release instructions
+.github/               CI, issue templates and PR template
+setup_windows.bat      create a local virtual environment
+run_windows.bat        launch the desktop app
+build_windows.bat      create a Windows distribution
+```
+
+## Scope & safety
+
+This is an early-stage educational and estimation tool, not a certified engineering design tool. The calculations assume idealized systems and do not account for all real installation conditions, tolerances, thermal limits, overload protection or regulatory requirements. Use applicable standards and qualified engineering review for actual equipment selection or electrical work.
+
+Detailed assumptions: [calculation reference](docs/CALCULATIONS.md).
+
+## Contributing
+
+Issues, tests, documentation fixes and small improvements are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Development priorities are tracked in [ROADMAP.md](ROADMAP.md).
+
+## Releases
+
+See [docs/RELEASE.md](docs/RELEASE.md) for the Windows package and GitHub release process. Source and the project-owned code are MIT licensed. Qt/PySide6 and other redistributed dependencies have separate licenses; review their terms and required notices before distributing binaries.
+
+## License
+
+[MIT](LICENSE). No third-party credentials or employer data are required.
