@@ -7,6 +7,7 @@
 - Drag individual fixtures on a direct-light floor plan; drag PV modules between strings with individual voltage margins.
 - FFT/PID zoom, pan and cursor with original sample readout.
 - Named local designs, JSON exchange, undo/redo, fullscreen and bilingual UI.
+- Follow-up web fix: pointer-based PV dragging (mouse and touch), outward wire terminal routing and rounded coordinate fields.
 - Desktop and existing tools retained; experimental preview, not validated engineering design software.
 
 ## 0.15.0 — 2026-12-27 (Super App preview)
