@@ -1,6 +1,6 @@
 # Nio Engineering Toolkit — Web Edition
 
-The v0.8.0 React + TypeScript + Vite edition contains fourteen engineering calculators and a unit converter in the browser, with Vietnamese/English switching and responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
+The v0.15.0 React + TypeScript + Vite edition contains 49 engineering calculators a unit converter, Modbus diagnostics and seven advanced modules in the browser, with Vietnamese/English switching and responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
 
 ## Development
 
@@ -18,7 +18,7 @@ The production output is `dist/`. Vite uses relative asset paths for deployment 
 
 ## Reports and offline use
 
-Successful calculations are stored locally (last 100); history can be restored or exported to CSV. Print / PDF uses the browser print dialog (choose Save as PDF). CSV can be opened in Excel; there is no native XLSX export. No cloud synchronization.
+Successful calculations are stored locally (last 100); history can be restored or exported to CSV. Print / PDF uses the browser print dialog (choose Save as PDF). CSV can be opened in Excel; individual calculations and project reports can also export native XLSX. No cloud synchronization.
 
 Open the production site online first. After its service worker installs and cached assets are available, it can work offline. Use the browser install command if available, or its equivalent on your platform. A browser that does not support PWA installation can still use the website online.
 
@@ -37,3 +37,5 @@ Each model mirrors the original project's documented idealized calculations. See
 ## License
 
 MIT for project-owned code; dependencies retain their respective licenses.
+
+See [workspace modules](../docs/WORKSPACE.md) for CSV input, local projects, and model limitations.

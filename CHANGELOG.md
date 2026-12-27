@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.15.0 — 2026-12-27 (Super App preview)
+
+- Added 35 calculators across electrical, electronics, solar, mechanics and vibration.
+- Added seven modules: DC resistor lab, direct illuminance grid, solar string designer, FFT CSV analyzer, register decoder, PID simulation and local project manager.
+- Added native XLSX export, project JSON backup/import and grouped navigation with category search.
+- Expanded calculation and model tests. The v0.9–v0.15 roadmap is delivered as a combined preview; remaining advanced capabilities are explicitly deferred.
+
+
 ## 0.8.0 — 2026-12-27 (Engineering Workspace)
 
 - Dashboard with category cards, recent history and persistent favorites.

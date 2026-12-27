@@ -2,7 +2,7 @@
 
 A desktop toolkit for practical electrical calculations, built with Python and Qt (PySide6).
 
-**Web Edition:** 0.8.0 · **Desktop:** 0.1.0 · Early preview · MIT licensed source code
+**Web Edition:** 0.15.0 · **Desktop:** 0.1.0 · Early preview · MIT licensed source code
 
 Nio Engineering Toolkit aims to make repetitive engineering calculations quick, transparent and easy to check. It runs locally without an account, API key or internet connection after installation.
 
@@ -10,7 +10,7 @@ Nio Engineering Toolkit aims to make repetitive engineering calculations quick, 
 
 [Open the online toolkit](https://niodan-f.github.io/nio-engineering-toolkit/) — no installation required. All calculations run in your browser; inputs are not sent to a server.
 
-The React + TypeScript + Vite Web Edition includes 14 engineering calculators plus a unit converter, Vietnamese/English interface, local history, CSV export, print-to-PDF, offline PWA support and read-only Modbus diagnostics. The original Desktop 0.1.0 calculators remain available, alongside an optional Python Modbus command-line tool.
+The React + TypeScript + Vite Web Edition includes 49 engineering calculators plus a unit converter, read-only Modbus diagnostics and seven advanced modules, Vietnamese/English interface, local history, CSV export, print-to-PDF, offline PWA support. The original Desktop 0.1.0 calculators remain available, alongside an optional Python Modbus command-line tool.
 
 For local web development (Node.js 22.12+):
 
@@ -21,6 +21,21 @@ npm run dev
 ```
 
 Run `npm test` and `npm run build` in that directory. The web app uses a service worker for offline use after a successful first online load; install availability depends on the browser. GitHub Actions tests and builds the site after pushes to main and deploys successful builds to GitHub Pages. See [web documentation](web/README.md).
+
+## Engineering Super App (v0.15.0 preview)
+
+**58 tools and modules**: 49 calculators, eight-category unit converter, Modbus diagnostics, and seven advanced modules.
+
+- Electrical, electronics, PV/lighting, mechanical, vibration and automation calculations.
+- DC Circuit Lab: two-resistor series/parallel topology and branch results.
+- Lighting Designer: rectilinear fixture layout and sampled direct illuminance heatmap; no IES photometry.
+- Solar Designer: STC string values, linear cold Voc estimate and entered limit margins; no compatibility certification.
+- Vibration Analyzer: local single-column or uniform time/value CSV, waveform, radix-2 FFT, peak markers and AC RMS.
+- Register Decoder: 16-bit hexadecimal words to 32-bit signed, unsigned, IEEE 754 float and binary with four byte orders.
+- PID Simulator: bounded output and first-order process step response (simulation only).
+- Project Manager: local named projects, notes, attached calculation snapshots, backup/import JSON, CSV, native XLSX and browser print/PDF reports.
+
+See [Engineering modules and architecture](docs/WORKSPACE.md) for formulas, file formats, scope and limitations. This is an experimental preview, not certified engineering software.
 
 ## Engineering Workspace (v0.8.0)
 
