@@ -16,3 +16,9 @@ Thumbs.db
 *.pem
 *.key
 secrets.json
+
+# Web Edition
+node_modules/
+web/dist/
+web/coverage/
+*.tsbuildinfo

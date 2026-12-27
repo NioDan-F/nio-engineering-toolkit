@@ -2,9 +2,25 @@
 
 A desktop toolkit for practical electrical calculations, built with Python and Qt (PySide6).
 
-**Version:** 0.1.0 · Early preview · MIT licensed source code
+**Web Edition:** 0.2.0 · **Desktop:** 0.1.0 · Early preview · MIT licensed source code
 
 Nio Engineering Toolkit aims to make repetitive engineering calculations quick, transparent and easy to check. It runs locally without an account, API key or internet connection after installation.
+
+## Web Edition
+
+[Open the online toolkit](https://niodan-f.github.io/nio-engineering-toolkit/) — no installation required. All calculations run in your browser; inputs are not sent to a server.
+
+The React + TypeScript + Vite web app offers the same five calculators in a responsive interface. The desktop version remains available separately.
+
+For local web development (Node.js 22.12+):
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+Run `npm test` and `npm run build` in that directory. GitHub Actions tests and builds the site after pushes to main and deploys successful builds to GitHub Pages. See [web documentation](web/README.md).
 
 ## Features
 
@@ -59,6 +75,7 @@ Tests cover all six Ohm's law input pairs, AC formulas, DC conductor losses, res
 ```text
 src/nio_toolkit/       application and pure calculation module
 tests/                 calculation and Qt interaction tests
+web/                   responsive React / TypeScript Web Edition
 docs/                  preview, calculations and release instructions
 .github/               CI, issue templates and PR template
 setup_windows.bat      create a local virtual environment
