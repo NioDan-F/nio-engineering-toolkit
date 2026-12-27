@@ -6,9 +6,9 @@ export default function Visual({tool,data,r,t}:Props){
   motor:[{label:'Mechanical power',value:r.input_kw-r.loss_kw,unit:'kW'},{label:'Estimated losses',value:r.loss_kw,unit:'kW'}],
   correction:[{label:'Before correction',value:r.before_kva,unit:'kVA'},{label:'After correction',value:r.after_kva,unit:'kVA'}],
   battery:[{label:'Nominal energy',value:r.nominal_wh,unit:'Wh'},{label:'Delivered energy',value:r.delivered_wh,unit:'Wh'}],
-  gear:[{label:'Input speed',value:Number(data.rpm.replace(',','.')),unit:'rpm'},{label:'Output speed',value:r.output_rpm,unit:'rpm'}],
+  gear:[{label:'Input speed',value:Number(data.rpm?.replace(',','.')),unit:'rpm'},{label:'Output speed',value:r.output_rpm,unit:'rpm'}],
   hydraulic:[{label:'Extension force',value:r.extend_kn,unit:'kN'},{label:'Retraction force',value:r.retract_kn,unit:'kN'}],
-  lighting:[{label:'Target illuminance',value:Number(data.lux.replace(',','.')),unit:'lx'},{label:'Estimated average',value:r.avg_lux,unit:'lx'}],
+  lighting:[{label:'Target illuminance',value:Number(data.lux?.replace(',','.')),unit:'lx'},{label:'Estimated average',value:r.avg_lux,unit:'lx'}],
   drop:[{label:'Supply voltage',value:r.load_v+r.drop_v,unit:'V'},{label:'Load voltage',value:r.load_v,unit:'V'},{label:'Voltage drop',value:r.drop_v,unit:'V'}],
  };
  if(tool.id==='ohm')return <section className="panel visual"><h2>{t('Visualization')}</h2><svg className="circuit" viewBox="0 0 460 210" role="img" aria-label={t('Ohm’s law')}>
