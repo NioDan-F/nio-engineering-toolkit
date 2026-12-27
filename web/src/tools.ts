@@ -1,4 +1,4 @@
-import {acPower,batteryRuntime,ohmsLaw,parseNumber,resistorBank,voltageDrop,solarYield,lighting,shaftPower,gearDrive,hydraulicCylinder,type Quantity} from './calculations';
+import {acPower,batteryRuntime,ohmsLaw,parseNumber,resistorBank,voltageDrop,solarYield,lighting,shaftPower,gearDrive,hydraulicCylinder,motorCurrent,powerCorrection,transformerCurrent,scaleCurrent,type Quantity} from './calculations';
 export type Values = Record<string,string>;
 type Field = {key:string;label:string;unit?:string;default:string;options?:{label:string;value:string}[]};
 type Result = {key:string;label:string;unit:string};
@@ -50,7 +50,22 @@ export const tools:Tool[]=[
  formula:'F = p × A    ·    v = Q / A',assumptions:'Ideal double-acting cylinder with equal pressure and flow inputs, no friction or pressure loss. Verify working pressure, load holding, buckling and relief settings independently.',
  fields:[field('bore','Bore diameter','mm',80),field('rod','Rod diameter','mm',45),field('p','Pressure','bar',150),field('flow','Flow rate','L/min',20)],
  results:[result('extend_kn','Extension force','kN'),result('retract_kn','Retraction force','kN'),result('extend_mm_s','Extension speed','mm/s'),result('retract_mm_s','Retraction speed','mm/s'),result('hydraulic_kw','Hydraulic power','kW')],calculate:v=>hydraulicCylinder(n(v,'bore'),n(v,'rod'),n(v,'p'),n(v,'flow'))},
-
+ {id:'motor',name:'Motor current',symbol:'M',description:'Estimate running current from shaft power, efficiency and power factor.',
+ formula:'I = Pout / (η × PF × V × k), k = √3 (3φ) or 1 (1φ)',assumptions:'Rated steady-state estimate only; not starting current, breaker or cable selection.',
+ fields:[choice('phase','System','three',[['Single-phase','single'],['Three-phase (balanced)','three']]),field('kw','Mechanical power','kW',15),field('v','RMS voltage','V',400),field('pf','Power factor','0–1',.85),field('eff','Efficiency','%',90)],
+ results:[result('current','Line current RMS','A'),result('input_kw','Input power','kW'),result('kva','Apparent power','kVA'),result('loss_kw','Estimated losses','kW')],calculate:v=>motorCurrent(n(v,'kw'),n(v,'v'),n(v,'pf'),n(v,'eff')/100,v.phase==='three')},
+ {id:'correction',name:'Power factor correction',symbol:'φ',description:'Estimate reactive compensation for an inductive load.',
+ formula:'Qc = P × (tan arccos PF₁ − tan arccos PF₂)',assumptions:'Sinusoidal inductive load; theoretical compensation only. Harmonics, resonance and equipment selection require separate study.',
+ fields:[field('kw','Active power','kW',100),field('initial','Initial power factor','0–1',.75),field('target','Target power factor','0–1',.95)],
+ results:[result('kvar','Compensation','kvar'),result('before_kva','Before correction','kVA'),result('after_kva','After correction','kVA')],calculate:v=>powerCorrection(n(v,'kw'),n(v,'initial'),n(v,'target'))},
+ {id:'transformer',name:'Transformer current',symbol:'T',description:'Estimate nominal primary and secondary line current.',
+ formula:'I = S / (V × k), k = √3 (3φ) or 1 (1φ)',assumptions:'Ideal rated apparent power and balanced line-to-line voltages for three phase; not fault current or protection sizing.',
+ fields:[choice('phase','System','three',[['Single-phase','single'],['Three-phase (balanced)','three']]),field('kva','Apparent power','kVA',100),field('v1','Primary voltage','V',22000),field('v2','Secondary voltage','V',400)],
+ results:[result('primary_a','Primary current','A'),result('secondary_a','Secondary current','A'),result('ratio','Voltage ratio',':1')],calculate:v=>transformerCurrent(n(v,'kva'),n(v,'v1'),n(v,'v2'),v.phase==='three')},
+ {id:'scaling',category:'Utilities',name:'4–20 mA scaling',symbol:'↗',description:'Convert a current signal into a linear process value.',
+ formula:'PV = min + (I − 4) / 16 × (max − min)',assumptions:'Linear, in-range signal only. Measurement units follow the entered range.',
+ fields:[field('ma','Signal current','mA',12),field('min','Range minimum','',0),field('max','Range maximum','',100)],
+ results:[result('value','Process value',''),result('percent','Signal percentage','%')],calculate:v=>scaleCurrent(n(v,'ma'),n(v,'min'),n(v,'max'))},
 ];
 export const defaults=(tool:Tool):Values=>Object.fromEntries(tool.fields.map(f=>[f.key,f.default]));
 export const formatNumber=(value:number)=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:6}).format(value);

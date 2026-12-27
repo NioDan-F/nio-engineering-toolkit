@@ -10,7 +10,7 @@ export default defineConfig({
    const version=createHash('sha256').update(files.join('|')).digest('hex').slice(0,12);
    const precache=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png',...files.map(f=>'./'+f)];
    this.emitFile({type:'asset',fileName:'sw.js',source:
-  `const CACHE='nio-v070-${version}';
+  `const CACHE='nio-v080-${version}';
 const FILES=${JSON.stringify([...new Set(precache)])};
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('nio-v')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});

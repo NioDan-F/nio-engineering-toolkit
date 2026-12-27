@@ -2,7 +2,7 @@
 
 A desktop toolkit for practical electrical calculations, built with Python and Qt (PySide6).
 
-**Web Edition:** 0.7.0 · **Desktop:** 0.1.0 · Early preview · MIT licensed source code
+**Web Edition:** 0.8.0 · **Desktop:** 0.1.0 · Early preview · MIT licensed source code
 
 Nio Engineering Toolkit aims to make repetitive engineering calculations quick, transparent and easy to check. It runs locally without an account, API key or internet connection after installation.
 
@@ -10,7 +10,7 @@ Nio Engineering Toolkit aims to make repetitive engineering calculations quick, 
 
 [Open the online toolkit](https://niodan-f.github.io/nio-engineering-toolkit/) — no installation required. All calculations run in your browser; inputs are not sent to a server.
 
-The React + TypeScript + Vite Web Edition includes 10 engineering calculators plus a unit converter, Vietnamese/English interface, local history, CSV export, print-to-PDF, offline PWA support and read-only Modbus diagnostics. The original Desktop 0.1.0 calculators remain available, alongside an optional Python Modbus command-line tool.
+The React + TypeScript + Vite Web Edition includes 14 engineering calculators plus a unit converter, Vietnamese/English interface, local history, CSV export, print-to-PDF, offline PWA support and read-only Modbus diagnostics. The original Desktop 0.1.0 calculators remain available, alongside an optional Python Modbus command-line tool.
 
 For local web development (Node.js 22.12+):
 
@@ -21,6 +21,10 @@ npm run dev
 ```
 
 Run `npm test` and `npm run build` in that directory. The web app uses a service worker for offline use after a successful first online load; install availability depends on the browser. GitHub Actions tests and builds the site after pushes to main and deploys successful builds to GitHub Pages. See [web documentation](web/README.md).
+
+## Engineering Workspace (v0.8.0)
+
+Dashboard, persistent favorites, collapsible sidebar, Vietnamese/English search (Ctrl/Cmd+K), system/light/dark themes, live calculation previews and technical diagrams. Save calculations explicitly to history. New industrial calculators: motor running current, theoretical power-factor compensation, transformer rated current and 4–20 mA scaling. These are educational estimates, not equipment or protection selection.
 
 ## Features
 

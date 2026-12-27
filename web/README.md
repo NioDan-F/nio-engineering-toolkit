@@ -1,6 +1,6 @@
 # Nio Engineering Toolkit — Web Edition
 
-The v0.7.0 React + TypeScript + Vite edition contains ten engineering calculators and a unit converter in the browser, with Vietnamese/English switching and responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
+The v0.8.0 React + TypeScript + Vite edition contains fourteen engineering calculators and a unit converter in the browser, with Vietnamese/English switching and responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
 
 ## Development
 

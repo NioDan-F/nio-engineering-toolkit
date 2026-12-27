@@ -109,3 +109,25 @@ export function hydraulicCylinder(bore:number,rod:number,pressure:number,flow:nu
  const cap=Math.PI*(bore/1000)**2/4,annulus=cap-Math.PI*(rod/1000)**2/4,pa=pressure*1e5,q=flow/60000;
  return checked({extend_kn:pa*cap/1000,retract_kn:pa*annulus/1000,extend_mm_s:q/cap*1000,retract_mm_s:q/annulus*1000,hydraulic_kw:pa*q/1000});
 }
+
+// Industrial electrical estimates, not protection or equipment selection.
+export function motorCurrent(kw:number,v:number,pf:number,eff:number,three=true){
+ positive(kw,'Mechanical power');positive(v,'Voltage');fraction(pf,'Power factor');fraction(eff,'Efficiency');
+ const input=kw/eff, kva=input/pf;
+ return checked({current:kva*1000/(v*(three?Math.sqrt(3):1)),input_kw:input,kva,loss_kw:input-kw});
+}
+export function powerCorrection(kw:number,initial:number,target:number){
+ positive(kw,'Active power');fraction(initial,'Power factor');fraction(target,'Target power factor');
+ if(target<initial)throw new Error('Target power factor must be at least the initial value.');
+ return checked({kvar:kw*(Math.tan(Math.acos(initial))-Math.tan(Math.acos(target))),before_kva:kw/initial,after_kva:kw/target});
+}
+export function transformerCurrent(kva:number,v1:number,v2:number,three=true){
+ positive(kva,'Apparent power');positive(v1,'Primary voltage');positive(v2,'Secondary voltage');
+ const factor=three?Math.sqrt(3):1;
+ return checked({primary_a:kva*1000/(v1*factor),secondary_a:kva*1000/(v2*factor),ratio:v1/v2});
+}
+export function scaleCurrent(ma:number,min:number,max:number){
+ if(![ma,min,max].every(Number.isFinite)||ma<4||ma>20||max<=min)throw new Error('Use 4–20 mA and an increasing measurement range.');
+ const fraction=(ma-4)/16;
+ return checked({value:min+fraction*(max-min),percent:fraction*100});
+}

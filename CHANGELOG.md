@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.8.0 — 2026-12-27 (Engineering Workspace)
+
+- Dashboard with category cards, recent history and persistent favorites.
+- Light/dark/system themes, collapsed navigation, responsive design and Ctrl/Cmd+K search.
+- Live previews, explicit save to history, circuit diagrams and same-unit comparative charts for selected tools.
+- Motor current, power factor compensation, transformer rated current and 4–20 mA scaling.
+- Expanded tests; original desktop and Modbus remain unchanged.
+
 ## 0.7.0 — 2026-12-27 (Web Edition)
 
 - Vietnamese/English interface; default Vietnamese with persistent language selection.
