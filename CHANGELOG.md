@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.22.0 — 2026-12-27 (Interactive Studio preview)
+
+- Numeric sliders plus exact entry across calculators, conceptual calculation maps, interactive mechanical motion and live electrical waveforms.
+- Drag-and-connect DC circuit editor with ideal resistive nodal analysis, short detection and branch inspection.
+- Drag individual fixtures on a direct-light floor plan; drag PV modules between strings with individual voltage margins.
+- FFT/PID zoom, pan and cursor with original sample readout.
+- Named local designs, JSON exchange, undo/redo, fullscreen and bilingual UI.
+- Desktop and existing tools retained; experimental preview, not validated engineering design software.
+
 ## 0.15.0 — 2026-12-27 (Super App preview)
 
 - Added 35 calculators across electrical, electronics, solar, mechanics and vibration.

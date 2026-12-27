@@ -15,10 +15,19 @@
 - [x] v0.13.0 preview: register decoder and first-order PID simulation.
 - [x] v0.14.0 preview: local project manager, XLSX, JSON backups and printable reports.
 - [x] v0.15.0 preview: grouped navigation and responsive Web/PWA refinements.
-- [ ] Advanced follow-up: arbitrary circuit topology/SPICE, IES photometry, tachometer order tracking, real device polling, dedicated desktop packages and mobile device testing.
+- [x] v0.16.0 preview: numeric sliders and calculation maps.
+- [x] v0.17.0 preview: draggable DC resistor editor and nodal solver.
+- [x] v0.18.0 preview: interactive fixture layout and heatmap.
+- [x] v0.19.0 preview: draggable PV string layout.
+- [x] v0.20.0 preview: illustrative gear, shaft and hydraulic motion.
+- [x] v0.21.0 preview: FFT/PID plot zoom, pan, cursor.
+- [x] v0.22.0 preview: named local design save, JSON exchange and undo/redo.
+- [ ] Advanced follow-up: full SPICE with nonlinear and transient analysis, IES photometry, tachometer order tracking, real device polling, dedicated desktop packages and mobile device testing.
 - [ ] Next: field hardware validation, optional signed/multiregister decoding, more unit categories, accessibility QA, independent engineering verification.
 - [ ] v1.0.0: stable release after user feedback and platform validation.
 
 The intermediate versions were implemented together in the v0.7.0 Web Edition, not separately published as historical releases.
 
 Versions 0.9–0.15 are combined into one preview, not separately released. v1.0 remains pending independent verification and feedback.
+
+Versions 0.16–0.22 are delivered together as the v0.22.0 preview.

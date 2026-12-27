@@ -2,7 +2,7 @@
 
 A desktop toolkit for practical electrical calculations, built with Python and Qt (PySide6).
 
-**Web Edition:** 0.15.0 · **Desktop:** 0.1.0 · Early preview · MIT licensed source code
+**Web Edition:** 0.22.0 · **Desktop:** 0.1.0 · Early preview · MIT licensed source code
 
 Nio Engineering Toolkit aims to make repetitive engineering calculations quick, transparent and easy to check. It runs locally without an account, API key or internet connection after installation.
 
@@ -22,17 +22,19 @@ npm run dev
 
 Run `npm test` and `npm run build` in that directory. The web app uses a service worker for offline use after a successful first online load; install availability depends on the browser. GitHub Actions tests and builds the site after pushes to main and deploys successful builds to GitHub Pages. See [web documentation](web/README.md).
 
-## Engineering Super App (v0.15.0 preview)
+## Interactive Engineering Studio (v0.22.0 preview)
 
 **58 tools and modules**: 49 calculators, eight-category unit converter, Modbus diagnostics, and seven advanced modules.
 
 - Electrical, electronics, PV/lighting, mechanical, vibration and automation calculations.
-- DC Circuit Lab: two-resistor series/parallel topology and branch results.
-- Lighting Designer: rectilinear fixture layout and sampled direct illuminance heatmap; no IES photometry.
-- Solar Designer: STC string values, linear cold Voc estimate and entered limit margins; no compatibility certification.
-- Vibration Analyzer: local single-column or uniform time/value CSV, waveform, radix-2 FFT, peak markers and AC RMS.
+- DC Circuit Editor: drag resistors, connect terminals, inspect DC branch values and undo/redo; one ideal source, up to 29 resistors.
+- Lighting Studio: drag individual fixtures and see a live sampled direct illuminance heatmap; no IES photometry.
+- Solar Studio: drag PV modules between strings, STC string values, linear cold Voc estimate and entered limit margins; no compatibility certification.
+- Vibration Analyzer: local single-column or uniform time/value CSV, waveform, radix-2 FFT, peak markers, AC RMS, zoom, pan and sample cursor.
 - Register Decoder: 16-bit hexadecimal words to 32-bit signed, unsigned, IEEE 754 float and binary with four byte orders.
-- PID Simulator: bounded output and first-order process step response (simulation only).
+- PID Simulator: bounded output and first-order process step response with parameter sliders and plot cursor (simulation only).
+- Numeric sliders paired with exact inputs; electrical waveforms, interactive mechanical diagrams and conceptual calculation maps.
+- Three studios support named local designs, JSON import/export, undo/redo and fullscreen.
 - Project Manager: local named projects, notes, attached calculation snapshots, backup/import JSON, CSV, native XLSX and browser print/PDF reports.
 
 See [Engineering modules and architecture](docs/WORKSPACE.md) for formulas, file formats, scope and limitations. This is an experimental preview, not certified engineering software.

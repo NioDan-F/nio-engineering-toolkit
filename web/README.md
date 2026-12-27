@@ -1,6 +1,10 @@
 # Nio Engineering Toolkit — Web Edition
 
-The v0.15.0 React + TypeScript + Vite edition contains 49 engineering calculators a unit converter, Modbus diagnostics and seven advanced modules in the browser, with Vietnamese/English switching and responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
+The v0.22.0 React + TypeScript + Vite edition contains 49 engineering calculators, a unit converter, Modbus diagnostics and seven advanced modules in the browser, with Vietnamese/English switching and responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
+
+## Interactive Studio
+
+Use the circuit, lighting and solar modules to move objects, edit parameters and inspect live results. Save named designs on the current browser or export/import JSON. Mouse dragging is complemented by numeric coordinate fields or click-to-move controls for touch and keyboard use. Circuit scope is one ideal DC voltage source and resistors only; lighting uses ideal Lambertian direct illumination; solar compares entered limits without certification. Mechanical motion is illustrative, not a real-time machine simulation.
 
 ## Development
 
