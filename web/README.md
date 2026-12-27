@@ -1,6 +1,6 @@
 # Nio Engineering Toolkit — Web Edition
 
-The React + TypeScript + Vite edition implements the five v0.1.0 electrical calculator models in the browser with a responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
+The v0.7.0 React + TypeScript + Vite edition contains ten engineering calculators and a unit converter in the browser, with Vietnamese/English switching and responsive layout. It does not require a backend, sign-in, or API key. The original Python desktop application remains at the repository root.
 
 ## Development
 
@@ -16,6 +16,14 @@ npm run preview
 
 The production output is `dist/`. Vite uses relative asset paths for deployment under the repository Pages URL.
 
+## Reports and offline use
+
+Successful calculations are stored locally (last 100); history can be restored or exported to CSV. Print / PDF uses the browser print dialog (choose Save as PDF). CSV can be opened in Excel; there is no native XLSX export. No cloud synchronization.
+
+Open the production site online first. After its service worker installs and cached assets are available, it can work offline. Use the browser install command if available, or its equivalent on your platform. A browser that does not support PWA installation can still use the website online.
+
+For read-only Modbus, see [Modbus guide](../docs/MODBUS.md). TCP requires the local CLI; Web Serial is available only on some browsers.
+
 ## Publishing
 
 In the repository settings, select **Pages → Build and deployment → Source → GitHub Actions**. The `.github/workflows/web.yml` workflow tests and builds the website for pull requests and pushes to main. Only pushes to main or a manual workflow run on main deploy to Pages after the web checks succeed. The Python desktop CI remains separate.
@@ -24,7 +32,7 @@ Deployment URL: https://niodan-f.github.io/nio-engineering-toolkit/
 
 ## Calculations and scope
 
-Each model mirrors the original project's documented idealized calculations. See [calculation reference](../docs/CALCULATIONS.md). The tests cover all six Ohm combinations, AC, DC drop, resistor bank, battery runtime, parsing, and default values. This is an estimation tool, not a certified design or equipment-selection tool.
+Each model mirrors the original project's documented idealized calculations. See [calculation reference](../docs/CALCULATIONS.md). Tests cover the original electrical tools, new engineering models, unit conversions, Modbus frame validation, translations, parsing and defaults. This is an estimation tool, not a certified design or equipment-selection tool.
 
 ## License
 

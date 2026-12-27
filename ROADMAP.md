@@ -1,13 +1,13 @@
 # Roadmap
 
-Planned, not implemented or promised. Prioritize based on feedback.
+- [x] v0.1.0: original Python desktop and five electrical calculators.
+- [x] v0.2.0: Web Edition with unit conversion and local calculation history (completed in v0.7.0).
+- [x] v0.3.0: Vietnamese/English Web UI, CSV export and print-to-PDF.
+- [x] v0.4.0: solar PV yield and lumen-method lighting estimates.
+- [x] v0.5.0: compact static build, responsive navigation and installable offline PWA.
+- [x] v0.6.0: shaft power, gear ratio and ideal hydraulic cylinder.
+- [x] v0.7.0: read-only Modbus RTU/TCP frame diagnostics, supported-browser RTU and local TCP/RTU CLI.
+- [ ] Next: field hardware validation, optional signed/multiregister decoding, more unit categories, accessibility QA, independent engineering verification.
+- [ ] v1.0.0: stable release after user feedback and platform validation.
 
-- [x] v0.1.0: five electrical calculators, validation, tests and project scaffolding
-- [x] v0.2.0: responsive Web Edition, tests and automatic GitHub Pages deployment
-- [ ] Next: unit conversion, input/output history and improved keyboard navigation
-- [ ] v0.3.0: English/Vietnamese language selection and export
-- [ ] v0.4.0: additional solar and lighting estimates, with documented assumptions
-- [ ] v0.5.0: improved packaging, dependency notices and manual platform QA
-- [ ] v1.0.0: stable public release after feedback and independent verification
-
-Keep each contribution focused on a real improvement. Track open questions as GitHub issues.
+The intermediate versions were implemented together in the v0.7.0 Web Edition, not separately published as historical releases.

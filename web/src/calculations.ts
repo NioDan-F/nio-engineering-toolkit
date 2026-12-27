@@ -57,3 +57,55 @@ export function batteryRuntime(v:number,ah:number,load:number,usable:number,eff:
   const nominal=v*ah, delivered=nominal*usable*eff;
   return checked({nominal_wh:nominal,delivered_wh:delivered,runtime_h:delivered/load,battery_current_a:load/(v*eff)});
 }
+
+export type UnitKind = 'length'|'area'|'mass'|'pressure'|'power'|'energy'|'temperature'|'flow';
+export const unitFactors: Record<Exclude<UnitKind,'temperature'>,Record<string,number>> = {
+ length:{mm:.001,cm:.01,m:1,km:1000,in:.0254,ft:.3048},
+ area:{'mm²':1e-6,'cm²':1e-4,'m²':1,ha:10000,'ft²':.09290304},
+ mass:{g:.001,kg:1,t:1000,lb:.45359237},
+ pressure:{Pa:1,kPa:1000,MPa:1e6,bar:1e5,psi:6894.757293168},
+ power:{W:1,kW:1000,MW:1e6,hp:745.699871582},
+ energy:{J:1,kJ:1000,Wh:3600,kWh:3600000},
+ flow:{'L/min':1/60000,'L/s':.001,'m³/h':1/3600,'m³/s':1},
+};
+export function convertUnit(kind:UnitKind,value:number,from:string,to:string){
+ if(!Number.isFinite(value))throw new Error('Enter a finite number.');
+ if(kind==='temperature'){
+  const units=['°C','°F','K'];
+  if(!units.includes(from)||!units.includes(to))throw new Error('Invalid unit.');
+  const c=from==='°C'?value:from==='°F'?(value-32)*5/9:value-273.15;
+  if(c< -273.15-1e-9)throw new Error('Temperature is below absolute zero.');
+  return checked({value:to==='°C'?c:to==='°F'?c*9/5+32:c+273.15}).value;
+ }
+ const factors=unitFactors[kind];
+ if(!factors||!Object.hasOwn(factors,from)||!Object.hasOwn(factors,to))throw new Error('Invalid unit.');
+ return checked({value:value*factors[from]/factors[to]}).value;
+}
+export function solarYield(panelW:number,count:number,sunHours:number,performance:number){
+ positive(panelW,'Panel power');positive(sunHours,'Peak sun hours');fraction(performance,'Performance ratio');
+ if(!Number.isInteger(count)||count<1||count>100000)throw new Error('Count must be an integer from 1 to 100000.');
+ if(sunHours>24)throw new Error('Peak sun hours must not exceed 24.');
+ const kw=panelW*count/1000, daily=kw*sunHours*performance;
+ return checked({array_kw:kw,daily_kwh:daily,monthly_kwh:daily*30});
+}
+export function lighting(area:number,lux:number,lumens:number,uf:number,mf:number,watts:number){
+ positive(area,'Area');positive(lux,'Illuminance');positive(lumens,'Lumens');positive(watts,'Power');fraction(uf,'Utilization factor');fraction(mf,'Maintenance factor');
+ const count=Math.ceil(area*lux/(lumens*uf*mf));
+ return checked({count,avg_lux:count*lumens*uf*mf/area,power_kw:count*watts/1000,installed_lm:count*lumens});
+}
+export function shaftPower(torque:number,rpm:number){
+ positive(torque,'Torque');positive(rpm,'Speed');
+ const omega=rpm*2*Math.PI/60;
+ return checked({power_kw:torque*omega/1000,angular_speed:omega});
+}
+export function gearDrive(driver:number,driven:number,rpm:number){
+ if(![driver,driven].every(x=>Number.isInteger(x)&&x>0))throw new Error('Tooth counts must be positive integers.');
+ positive(rpm,'Speed');const ratio=driven/driver;
+ return checked({ratio,output_rpm:rpm/ratio});
+}
+export function hydraulicCylinder(bore:number,rod:number,pressure:number,flow:number){
+ positive(bore,'Bore');positive(rod,'Rod diameter');positive(pressure,'Pressure');positive(flow,'Flow');
+ if(rod>=bore)throw new Error('Rod diameter must be smaller than bore.');
+ const cap=Math.PI*(bore/1000)**2/4,annulus=cap-Math.PI*(rod/1000)**2/4,pa=pressure*1e5,q=flow/60000;
+ return checked({extend_kn:pa*cap/1000,retract_kn:pa*annulus/1000,extend_mm_s:q/cap*1000,retract_mm_s:q/annulus*1000,hydraulic_kw:pa*q/1000});
+}

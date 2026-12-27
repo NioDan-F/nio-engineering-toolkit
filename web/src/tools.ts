@@ -1,8 +1,8 @@
-import {acPower,batteryRuntime,ohmsLaw,parseNumber,resistorBank,voltageDrop,type Quantity} from './calculations';
+import {acPower,batteryRuntime,ohmsLaw,parseNumber,resistorBank,voltageDrop,solarYield,lighting,shaftPower,gearDrive,hydraulicCylinder,type Quantity} from './calculations';
 export type Values = Record<string,string>;
 type Field = {key:string;label:string;unit?:string;default:string;options?:{label:string;value:string}[]};
 type Result = {key:string;label:string;unit:string};
-export type Tool = {id:string;name:string;symbol:string;description:string;formula:string;assumptions:string;fields:Field[];results:Result[];calculate:(v:Values)=>Record<string,number>};
+export type Tool = {category?:string;id:string;name:string;symbol:string;description:string;formula:string;assumptions:string;fields:Field[];results:Result[];calculate:(v:Values)=>Record<string,number>};
 const field=(key:string,label:string,unit:string,def:number):Field=>({key,label,unit,default:String(def)});
 const choice=(key:string,label:string,def:string,options:[string,string][]):Field=>({key,label,default:def,options:options.map(([label,value])=>({label,value}))});
 const result=(key:string,label:string,unit:string):Result=>({key,label,unit});
@@ -30,6 +30,27 @@ export const tools:Tool[]=[
  formula:'E = V × Ah    ·    t = E × usable fraction × efficiency / load',assumptions:'Constant nominal voltage and load; excludes temperature, aging, BMS cutoffs and variable load. Not a battery-selection recommendation.',
  fields:[field('v','Nominal voltage','V',51.2),field('ah','Capacity','Ah',100),field('load','Load power','W',500),field('usable','Usable capacity','%',80),field('eff','System efficiency','%',90)],
  results:[result('runtime_h','Estimated runtime','h'),result('nominal_wh','Nominal energy','Wh'),result('delivered_wh','Delivered energy','Wh'),result('battery_current_a','Battery current','A')],calculate:v=>batteryRuntime(n(v,'v'),n(v,'ah'),n(v,'load'),n(v,'usable')/100,n(v,'eff')/100)},
+ {id:'solar',category:'Energy & lighting',name:'Solar PV yield',symbol:'☀',description:'Estimate daily photovoltaic energy from array power and peak sun hours.',
+ formula:'Eday = Parray × PSH × PR',assumptions:'Uses user-supplied peak sun hours and performance ratio. Not an inverter, string voltage or protection design. Monthly output assumes 30 identical days.',
+ fields:[field('p','Panel rated power','W',650),field('count','Panel count','pcs',10),field('sun','Peak sun hours','h/day',4.5),field('pr','Performance ratio','%',80)],
+ results:[result('array_kw','Array rated power','kWp'),result('daily_kwh','Daily energy','kWh'),result('monthly_kwh','30-day energy','kWh')],calculate:v=>solarYield(n(v,'p'),n(v,'count'),n(v,'sun'),n(v,'pr')/100)},
+ {id:'lighting',category:'Energy & lighting',name:'Lighting estimate',symbol:'✳',description:'Estimate luminaire quantity using the average lumen method.',
+ formula:'N = ceil(E × A / (Φ × UF × MF))',assumptions:'Average maintained illuminance only. UF and MF must be justified from photometry and room conditions. Verify uniformity, glare, mounting height and standards separately in DIALux or equivalent.',
+ fields:[field('area','Floor area','m²',4100),field('lux','Target illuminance','lx',200),field('lm','Lumens per fixture','lm',30000),field('uf','Utilization factor','%',60),field('mf','Maintenance factor','%',80),field('w','Power per fixture','W',200)],
+ results:[result('count','Fixture estimate','pcs'),result('avg_lux','Estimated average','lx'),result('power_kw','Installed power','kW'),result('installed_lm','Total rated lumens','lm')],calculate:v=>lighting(n(v,'area'),n(v,'lux'),n(v,'lm'),n(v,'uf')/100,n(v,'mf')/100,n(v,'w'))},
+ {id:'shaft',category:'Mechanical',name:'Shaft power',symbol:'τ',description:'Convert shaft torque and rotational speed into mechanical power.',
+ formula:'P = T × 2π × n / 60',assumptions:'Steady shaft speed and torque, excluding drive losses. Not a motor or shaft strength sizing recommendation.',
+ fields:[field('torque','Torque','N·m',100),field('rpm','Rotational speed','rpm',1450)],
+ results:[result('power_kw','Mechanical power','kW'),result('angular_speed','Angular speed','rad/s')],calculate:v=>shaftPower(n(v,'torque'),n(v,'rpm'))},
+ {id:'gear',category:'Mechanical',name:'Gear ratio',symbol:'⚙',description:'Calculate ideal output speed for a simple gear pair.',
+ formula:'Ratio = Zdriven / Zdriver    ·    nout = nin / Ratio',assumptions:'Single external gear pair, magnitude of speed only. Does not assess tooth strength, backlash, lubrication or load.',
+ fields:[field('driver','Driver teeth','pcs',20),field('driven','Driven teeth','pcs',60),field('rpm','Input speed','rpm',1450)],
+ results:[result('ratio','Reduction ratio',':1'),result('output_rpm','Output speed','rpm')],calculate:v=>gearDrive(n(v,'driver'),n(v,'driven'),n(v,'rpm'))},
+ {id:'hydraulic',category:'Mechanical',name:'Hydraulic cylinder',symbol:'↔',description:'Estimate ideal cylinder extension and retraction force and speed.',
+ formula:'F = p × A    ·    v = Q / A',assumptions:'Ideal double-acting cylinder with equal pressure and flow inputs, no friction or pressure loss. Verify working pressure, load holding, buckling and relief settings independently.',
+ fields:[field('bore','Bore diameter','mm',80),field('rod','Rod diameter','mm',45),field('p','Pressure','bar',150),field('flow','Flow rate','L/min',20)],
+ results:[result('extend_kn','Extension force','kN'),result('retract_kn','Retraction force','kN'),result('extend_mm_s','Extension speed','mm/s'),result('retract_mm_s','Retraction speed','mm/s'),result('hydraulic_kw','Hydraulic power','kW')],calculate:v=>hydraulicCylinder(n(v,'bore'),n(v,'rod'),n(v,'p'),n(v,'flow'))},
+
 ];
 export const defaults=(tool:Tool):Values=>Object.fromEntries(tool.fields.map(f=>[f.key,f.default]));
 export const formatNumber=(value:number)=>new Intl.NumberFormat('en-US',{maximumSignificantDigits:6}).format(value);

@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.7.0 — 2026-12-27 (Web Edition)
+
+- Vietnamese/English interface; default Vietnamese with persistent language selection.
+- Unit conversion (8 categories), history (last 100), UTF-8 CSV and print/PDF reports.
+- Added solar PV yield, lighting estimates, shaft power, gear ratio and hydraulic cylinder calculators.
+- Responsive mobile navigation, PWA manifest and versioned offline service worker.
+- Read-only Modbus FC03/04 frame generator, RTU CRC decoder, Web Serial one-shot read and optional local Python RTU/TCP CLI.
+- Expanded tests and references. Original desktop GUI kept at v0.1.0.
+
+Hardware connections and independent engineering compliance have not been validated. Intermediate roadmap versions were delivered together, not published individually.
+
 ## 0.2.0 — 2026-12-27 (Web Edition)
 
 - Added a responsive React, TypeScript and Vite browser application.
