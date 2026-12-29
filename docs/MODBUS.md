@@ -16,4 +16,8 @@ References: [Modbus Application Protocol](https://www.modbus.org/file/secure/mod
 
 For a one-time check, use the free reader above. If you need a CSV over time, [preview a simulated two-register export](https://github.com/NioDan-F/NioDan-F/blob/main/nio-modbus-pro/sample.csv) or [try the free simulator](https://github.com/NioDan-F/NioDan-F/tree/main/nio-modbus-pro).
 
-My separate [Nio Modbus Pro beta on Payhip (US$10)](https://payhip.com/b/PwkqZ) records one RTU device over Web Serial in desktop Chrome or Edge. It reads 1–32 consecutive words every 1–60 seconds. Keep the tab open and the computer awake. Tested with simulated data only. Physical RS-485 validation is pending. For supervised bench evaluation only.
+My separate Windows app reads up to 32 tags on one RTU bus or TCP connection. The legacy browser app is included. CSV Analyzer runs in desktop Chrome or Edge.
+
+[Modbus Pro v0.2 Beta · US$15](https://payhip.com/b/PwkqZ) · [CSV Analyzer v0.1 Beta · US$9](https://payhip.com/b/XxFu9) · [Both apps · US$19](https://payhip.com/b/FRfiX)
+
+One-time purchase for one user. The bundle saves US$5. The Windows logger is unsigned. Tested with simulated data and loopback TCP only. Physical device testing is pending. For supervised bench evaluation only.
