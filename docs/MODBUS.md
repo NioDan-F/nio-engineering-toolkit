@@ -11,3 +11,9 @@ python -m nio_toolkit.modbus rtu COM3 --baud 9600 --parity E --stopbits 1 --unit
 The IP is a documentation-only placeholder; replace it with an authorized test device. Linux and macOS use their respective serial device paths. Read-only; no write functions, scanning or background polling. Avoid connecting a second master to a live RS-485 bus. Confirm the register map and access authorization before use. Hardware has not been tested; protocol tests use known and simulated frames.
 
 References: [Modbus Application Protocol](https://www.modbus.org/file/secure/modbusprotocolspecification.pdf), [Web Serial API](https://developer.mozilla.org/en-US/docs/Web/API/Web_Serial_API).
+
+## Recording a series of readings
+
+For a one-time check, use the free reader above. If you need a CSV over time, [preview a simulated two-register export](https://github.com/NioDan-F/NioDan-F/blob/main/nio-modbus-pro/sample.csv) or [try the free simulator](https://github.com/NioDan-F/NioDan-F/tree/main/nio-modbus-pro).
+
+My separate [Nio Modbus Pro beta on Payhip (US$10)](https://payhip.com/b/PwkqZ) records one RTU device over Web Serial in desktop Chrome or Edge. It reads 1–32 consecutive words every 1–60 seconds. Keep the tab open and the computer awake. Tested with simulated data only. Physical RS-485 validation is pending. For supervised bench evaluation only.
